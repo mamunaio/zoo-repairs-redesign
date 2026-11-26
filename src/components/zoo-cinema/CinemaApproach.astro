@@ -1,0 +1,27 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { approach } = cinemaHomepageData;
+---
+
+<section class="cn-section cn-section-midnight" id="approach" aria-labelledby="approach-heading">
+  <div class="cn-container">
+    <div class="cn-sectionhead reveal">
+      <div>
+        <span class="cn-kicker">{approach.kicker}</span>
+        <h2 id="approach-heading">{approach.heading}</h2>
+      </div>
+      <p>{approach.intro}</p>
+    </div>
+
+    <div class="cn-process">
+      {approach.steps.map((step, idx) => (
+        <div class="cn-step reveal" style={`--reveal-delay: ${idx * 90}ms;`}>
+          <div class="cn-step-num">{step.num}</div>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

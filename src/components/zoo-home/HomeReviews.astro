@@ -1,0 +1,36 @@
+---
+import type { HomePageData } from '../../data/homepage';
+
+interface Props {
+  reviews: HomePageData['reviews'];
+}
+
+const { reviews } = Astro.props;
+---
+
+<section class="reviewband" aria-labelledby="reviews-heading">
+  <div class="container reviewband-grid">
+    <div class="reveal">
+      <span class="kicker">{reviews.kicker}</span>
+      <h2 id="reviews-heading">
+        {reviews.headingLine1}<br />{reviews.headingLine2}
+      </h2>
+      <div class="rating-pill">
+        <span class="rating-stars" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => (
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          ))}
+        </span>
+        <span>CUSTOMER REVIEWS &amp; RECOGNITION</span>
+      </div>
+      <p class="reviewband-copy">{reviews.summary}</p>
+    </div>
+
+    <div class="reviewvisual reveal" style="--reveal-delay: 100ms;">
+      <div class="statement">{reviews.statement}</div>
+      <div class="source">{reviews.sourceNotice}</div>
+    </div>
+  </div>
+</section>

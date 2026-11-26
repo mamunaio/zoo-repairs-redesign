@@ -1,0 +1,82 @@
+---
+// Channel 9 News Interview — Editorial Broadcast Feature
+const watchUrl =
+  'http://www.9news.com.au/national/2016/05/11/20/03/how-queenslanders-can-boost-their-internet-speed';
+---
+
+<section class="zr-section zr-media-section" id="channel-9" aria-labelledby="channel9-heading">
+  <div class="zr-container">
+    <div class="zr-c9-stage">
+      <!-- Subtle signal grid texture -->
+      <div class="zr-c9-grid-bg" aria-hidden="true"></div>
+
+      <!-- Left: Broadcast Editorial Copy -->
+      <div class="zr-c9-copy">
+        <div class="zr-c9-live-pill">
+          <span class="zr-c9-pulse" aria-hidden="true"></span>
+          <span>As Featured on Channel 9 News · National</span>
+        </div>
+
+        <h2 class="zr-c9-title" id="channel9-heading">
+          See us being interviewed by Channel 9 over slow internet speeds!
+        </h2>
+
+        <p class="zr-c9-desc">
+          Here at Zoo Repairs, we deliver some of the best computer repair prices in Brisbane—backed by hundreds of 5-star reviews from local customers who are so happy with our PC and Mac services that they keep referring us to their friends and family.
+        </p>
+
+        <div class="zr-c9-actions">
+          <a
+            class="btn primary"
+            href={watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span>Watch Now on 9News</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <span class="zr-c9-source">9news.com.au · Queensland Tech Feature</span>
+        </div>
+      </div>
+
+      <!-- Right: Broadcast TV Segment Preview Card -->
+      <a
+        class="zr-c9-player"
+        href={watchUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Watch Zoo Computer Repairs interview on Channel 9 News"
+      >
+        <img
+          src="/images/hero-technician.jpg"
+          alt="Zoo Computer Repairs Brisbane featured on Channel 9 News"
+          class="zr-c9-thumb"
+          width="960"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="zr-c9-thumb-scrim" aria-hidden="true"></div>
+
+        <div class="zr-c9-player-top">
+          <span class="zr-c9-ch-badge">9NEWS</span>
+          <span class="zr-c9-ch-tag">TV INTERVIEW</span>
+        </div>
+
+        <div class="zr-c9-play-btn" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="7 4 20 12 7 20 7 4" />
+          </svg>
+        </div>
+
+        <div class="zr-c9-chyron">
+          <span class="zr-c9-chyron-kicker">NATIONAL TECH REPORT</span>
+          <strong>How Queenslanders can boost their internet speed ↗</strong>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

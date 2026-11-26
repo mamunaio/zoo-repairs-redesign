@@ -1,0 +1,202 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { brand } = cinemaHomepageData;
+
+const repairServices = [
+  {
+    num: '01',
+    tag: 'DIAGNOSTICS & FIX',
+    title: 'Computer Repair',
+    image: '/images/services/service-repair.jpg?v=2',
+    alt: 'Technician performing fast desktop and hardware computer repair',
+    desc: 'No waiting a week to find out what is wrong. Our technicians pinpoint hardware and software faults fast—bring your PC or Mac in and feel the difference.',
+  },
+  {
+    num: '02',
+    tag: 'PERFORMANCE TUNE-UP',
+    title: 'Computer Speed Up',
+    image: '/images/services/service-speedup.jpg?v=2',
+    alt: 'Clean high-performance laptop running smoothly on a modern desk',
+    desc: 'Just like your car, your computer needs regular tune-ups. We clear bloatware, startup clutter, and background bottlenecks for snappy performance.',
+  },
+  {
+    num: '03',
+    tag: 'SSD, RAM & COMPONENTS',
+    title: 'Computer Upgrade',
+    image: '/images/services/service-upgrade.jpg?v=2',
+    alt: 'Upgraded high-performance computer internals and hardware components',
+    desc: 'Capable computer booting slowly, hanging, or running low on disk space? An SSD, RAM, or component upgrade transforms everyday speed.',
+  },
+  {
+    num: '04',
+    tag: 'MALWARE & SPYWARE',
+    title: 'Virus Removal',
+    image: '/images/services/service-virus.jpg?v=2',
+    alt: 'Deep system diagnostic and malware cleanup on a laptop screen',
+    desc: 'Pop-ups, browser redirects, or sudden freezes often signal viruses or spyware. We provide thorough onsite removal plus antivirus setup guidance.',
+  },
+  {
+    num: '05',
+    tag: 'NETWORK & PROTECTION',
+    title: 'Internet Security',
+    image: '/images/services/service-security.jpg?v=2',
+    alt: 'Secured home and office network router and ethernet cabling',
+    desc: 'Most users cannot tell when a computer is exposed or targeted online. Our certified technicians audit, lock down, and protect your devices.',
+  },
+  {
+    num: '06',
+    tag: 'BACKUP & DATA RESTORE',
+    title: 'File Recovery',
+    image: '/images/services/service-recovery.jpg?v=3',
+    alt: 'Solid state storage drive representing data backup and file recovery',
+    desc: 'Set up reliable backups for your photos, music, and documents before disaster strikes—or if files are already lost, we help recover them safely.',
+  },
+];
+
+const setupServices = [
+  {
+    num: '07',
+    tag: 'PRINTERS & PERIPHERALS',
+    title: 'Setup New Device',
+    image: '/images/services/service-device.jpg?v=2',
+    alt: 'Modern HD webcam mounted on a computer monitor for peripheral device setup',
+    desc: 'Bought a new webcam, printer, or speakers? Skip the setup stress—our technicians connect and configure nearly all peripheral devices seamlessly.',
+  },
+  {
+    num: '08',
+    tag: 'ONSITE NEW PC SETUP',
+    title: 'New Computer',
+    image: '/images/services/service-newpc.jpg',
+    alt: 'Modern desktop computer setup ready for home or office use',
+    desc: 'Buying a new computer should feel exciting, not stressful. Call us and we will visit onsite to set up, transfer files, and configure your new machine.',
+  },
+  {
+    num: '09',
+    tag: 'APPS & LICENSING',
+    title: 'Software Installation',
+    image: '/images/services/service-software.jpg',
+    alt: 'Modern laptop displaying productivity software and applications',
+    desc: 'Installing and activating everyday or specialist software can be frustrating if you are not tech-savvy. We handle clean installation and setup for you.',
+  },
+  {
+    num: '10',
+    tag: 'COMPONENT FITTING',
+    title: 'Hardware Installation',
+    image: '/images/services/service-hardware.jpg',
+    alt: 'Close-up of a desktop motherboard and installed internal hardware components',
+    desc: 'One of the best ways to extend your PC’s life. Whether your computer is slowing down or you have new parts ready, we install and test them safely.',
+  },
+  {
+    num: '11',
+    tag: 'ACCOUNTS & SYNC',
+    title: 'Setup Email',
+    image: '/images/services/service-email.jpg',
+    alt: 'Person typing email on a Mac laptop at a bright desk',
+    desc: 'Fast, reliable email is essential. We set up your email account across your computer and devices, sync your data, and show you how to use it easily.',
+  },
+  {
+    num: '12',
+    tag: 'SECURE HOME WI-FI',
+    title: 'Setup Network',
+    image: '/images/services/service-network.jpg',
+    alt: 'Modern high-speed wireless Wi-Fi router for secure home networking',
+    desc: 'Planning a home or small-office network? We configure fast, encrypted wireless networks so you can share files and internet across all devices securely.',
+  },
+];
+---
+
+<section class="zr-section zr-services-section" id="services" aria-labelledby="services-heading">
+  <div class="zr-container">
+    <!-- Top Full-Width Dark-Slate Authority Header -->
+    <div class="zr-srv-banner">
+      <div class="zr-srv-banner-copy">
+        <span class="zr-about-pill">40+ IT &amp; Computer Services · Brisbane Wide</span>
+        <h2 class="zr-srv-heading" id="services-heading">
+          Our Services<span class="zr-srv-dot">.</span>
+        </h2>
+        <p class="zr-srv-intro">
+          We offer more than <strong>40+ different types of services</strong> for your IT needs all across Greater Brisbane—PCs, laptops, and Macs, 7 days a week.
+        </p>
+      </div>
+
+      <div class="zr-srv-banner-actions">
+        <a class="btn primary" href={`tel:${brand.phoneTel}`}>
+          <span>Call Us Now · {brand.phoneDisplay}</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="zr-srv-all-link" href="https://www.zoorepairs.com.au/services/">
+          View complete 40+ services list →
+        </a>
+      </div>
+    </div>
+
+    <!-- Group 1: Repairs, Speed & Security (01 - 06) -->
+    <div class="zr-srv-group">
+      <div class="zr-srv-group-head">
+        <span class="zr-srv-group-kicker">01 — REPAIRS, SPEED &amp; SECURITY</span>
+        <span class="zr-srv-group-line" aria-hidden="true"></span>
+      </div>
+
+      <div class="zr-srv-grid">
+        {repairServices.map((srv) => (
+          <article class="zr-srv-card">
+            <div class="zr-srv-media">
+              <img
+                src={srv.image}
+                alt={srv.alt}
+                class="zr-srv-img"
+                width="860"
+                height="480"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="zr-srv-media-overlay" aria-hidden="true"></div>
+              <span class="zr-srv-num">{srv.num}</span>
+              <span class="zr-srv-tag">{srv.tag}</span>
+            </div>
+
+            <div class="zr-srv-body">
+              <h3 class="zr-srv-title">{srv.title}</h3>
+              <p class="zr-srv-desc">{srv.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Group 2: Setup, Hardware & Networking (07 - 12) -->
+    <div class="zr-srv-group">
+      <div class="zr-srv-group-head">
+        <span class="zr-srv-group-kicker">02 — SETUP, HARDWARE &amp; NETWORKING</span>
+        <span class="zr-srv-group-line" aria-hidden="true"></span>
+      </div>
+
+      <div class="zr-srv-grid">
+        {setupServices.map((srv) => (
+          <article class="zr-srv-card">
+            <div class="zr-srv-media">
+              <img
+                src={srv.image}
+                alt={srv.alt}
+                class="zr-srv-img"
+                width="860"
+                height="480"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="zr-srv-media-overlay" aria-hidden="true"></div>
+              <span class="zr-srv-num">{srv.num}</span>
+              <span class="zr-srv-tag">{srv.tag}</span>
+            </div>
+
+            <div class="zr-srv-body">
+              <h3 class="zr-srv-title">{srv.title}</h3>
+              <p class="zr-srv-desc">{srv.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

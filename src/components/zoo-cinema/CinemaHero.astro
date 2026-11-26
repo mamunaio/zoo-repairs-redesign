@@ -1,0 +1,101 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { brand } = cinemaHomepageData;
+
+const badges = [
+  {
+    src: '/images/badges/award-2024.png',
+    alt: '2024 Service Award — Word of Mouth',
+    title: 'Word of Mouth',
+    sub: 'Service Awardee since 2014',
+  },
+  {
+    src: '/images/badges/reviews-700.png',
+    alt: '700+ Customer Reviews — Word of Mouth',
+    title: '700+ Positive Reviews',
+    sub: 'Verified customer feedback',
+  },
+  {
+    src: '/images/badges/true-local.png',
+    alt: 'True Local Reviews',
+    title: 'True Local',
+    sub: 'Verified Brisbane reviews',
+  },
+  {
+    src: '/images/badges/yellow-pages.png',
+    alt: 'Yellow Pages Reviews',
+    title: 'Yellow Pages',
+    sub: 'Trusted local reviews',
+  },
+];
+
+const regions = ['Logan', 'Ipswich', 'Moreton Bay', 'Redland City'];
+---
+
+<section class="zr-hero" id="top" aria-labelledby="hero-heading">
+  <div class="zr-container zr-hero-wrap">
+    <div class="zr-hero-split">
+      <div class="zr-hero-col">
+        <p class="eyebrow">Greater Brisbane · 7 Days a Week</p>
+
+        <h1 class="h-display" id="hero-heading">
+          Reliable and Trustworthy Computer Repairs
+          <span class="zr-h1-city">Brisbane.</span>
+        </h1>
+
+        <p class="zr-hero-sub">
+          Onsite, drop-off and remote repairs for Windows PCs, laptops and Apple Macs — no call-out fee, no public holiday charges, and one fixed hourly rate.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href={brand.quoteUrl}>
+            <span>Get a laptop or Mac quote</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn call-btn" href={`tel:${brand.phoneTel}`}>
+            <span class="call-dot" aria-hidden="true"></span>
+            <span>Call {brand.phoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="zr-hero-media">
+        <img
+          src="/images/hero-technician.jpg"
+          alt="Experienced Brisbane computer technician repairing a desktop motherboard and graphics card on a clean workshop bench"
+          class="zr-hero-photo"
+          width="1280"
+          height="720"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <div class="zr-trust-dock" aria-label="Awards and customer review platforms">
+      <div class="zr-trust-badges">
+        {badges.map((b) => (
+          <div class="zr-badge-item">
+            <img src={b.src} alt={b.alt} class="zr-badge-img" width="48" height="48" />
+            <div class="zr-badge-copy">
+              <strong>{b.title}</strong>
+              <span>{b.sub}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="zr-trust-strip">
+        <div class="zr-trust-strip-label">
+          <span class="zr-strip-dot" aria-hidden="true"></span>
+          <span>Servicing Greater Brisbane</span>
+        </div>
+        <div class="zr-trust-regions" aria-label="Service regions">
+          {regions.map((region) => (
+            <span class="zr-region-chip">{region}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import type { HomePageData } from '../../data/homepage';
+
+interface Props {
+  finalCta: HomePageData['finalCta'];
+  brand: HomePageData['brand'];
+}
+
+const { finalCta, brand } = Astro.props;
+---
+
+<section class="finalcta" aria-labelledby="final-cta-heading">
+  <div class="container finalcta-inner">
+    <h2 id="final-cta-heading">
+      {finalCta.headingLine1}<br />{finalCta.headingLine2}
+    </h2>
+    <div class="finalcta-actions">
+      <a class="btn light" href={brand.quoteUrl}>{finalCta.ctaLabel}</a>
+      <a class="btn ghost-light" href={`tel:${brand.phoneTel}`}>CALL {brand.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

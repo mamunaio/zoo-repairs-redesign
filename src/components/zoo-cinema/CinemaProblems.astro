@@ -1,0 +1,81 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { problems } = cinemaHomepageData;
+const first = problems.items[0];
+---
+
+<section class="cn-section cn-section-midnight" id="problems" aria-labelledby="problems-heading">
+  <div class="cn-container">
+    <div class="cn-sectionhead reveal">
+      <div>
+        <span class="cn-kicker">{problems.kicker}</span>
+        <h2 id="problems-heading">{problems.heading}</h2>
+      </div>
+      <p>{problems.intro}</p>
+    </div>
+
+    <div class="cn-problem-grid">
+      <div class="cn-fault-list reveal" role="tablist" aria-label="Common computer faults">
+        {problems.items.map((item, idx) => (
+          <button
+            type="button"
+            class="cn-fault-btn"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-fault-id={item.id}
+          >
+            <div>
+              <span class="cn-fault-code">{item.code}</span>
+              <span class="cn-fault-title">{item.title}</span>
+            </div>
+            <span class="cn-fault-sub">{item.subsystem}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="cn-fault-detail reveal" style="--reveal-delay: 100ms;" role="tabpanel" aria-live="polite">
+        <span class="cn-fault-badge" id="fault-badge">{first.subsystem}</span>
+        <h3 id="fault-title">{first.title}</h3>
+        <p id="fault-desc">{first.description}</p>
+        <div class="cn-symptoms" id="fault-symptoms">
+          {first.symptoms.map((s) => (
+            <div class="cn-symptom">
+              <span class="cn-symptom-dot" aria-hidden="true"></span>
+              <span>{s}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ faultItems: problems.items }}>
+  (() => {
+    const btns = document.querySelectorAll('.cn-fault-btn');
+    const badge = document.getElementById('fault-badge');
+    const title = document.getElementById('fault-title');
+    const desc = document.getElementById('fault-desc');
+    const symptomsEl = document.getElementById('fault-symptoms');
+    if (!btns.length || !badge || !title || !desc || !symptomsEl) return;
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-fault-id');
+        const found = faultItems.find((item) => item.id === id);
+        if (!found) return;
+        btns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        badge.textContent = found.subsystem;
+        title.textContent = found.title;
+        desc.textContent = found.description;
+        symptomsEl.innerHTML = found.symptoms
+          .map(
+            (s) =>
+              `<div class="cn-symptom"><span class="cn-symptom-dot" aria-hidden="true"></span><span>${s}</span></div>`
+          )
+          .join('');
+      });
+    });
+  })();
+</script>

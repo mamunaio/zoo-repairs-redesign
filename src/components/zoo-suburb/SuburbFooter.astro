@@ -1,0 +1,123 @@
+---
+import type { SuburbPageData } from '../../data/suburbs/calamvale';
+
+interface Props {
+  brand: SuburbPageData['brand'];
+}
+
+const { brand } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <strong class="disp footer-name">{brand.name}</strong>
+      <p class="footer-desc">
+        Onsite, drop-off and remote repairs for PCs, laptops and Apple Macs across Greater Brisbane, Logan, Ipswich, Moreton Bay and Redland City.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="https://www.zoorepairs.com.au/about-us/">About Us</a></li>
+        <li><a href="https://www.zoorepairs.com.au/computer-services/">Computer Services</a></li>
+        <li><a href="https://www.zoorepairs.com.au/remote/">Remote Support</a></li>
+        <li><a href="https://www.zoorepairs.com.au/reviews/">Reviews</a></li>
+        <li><a href="https://www.zoorepairs.com.au/blog/">Blog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">Contact</h3>
+      <ul class="footer-links">
+        <li><a href={`tel:${brand.phoneTel}`}>Phone: {brand.phoneDisplay}</a></li>
+        <li><a href={brand.quoteUrl}>Request a Laptop/Mac Quote</a></li>
+        <li><a href={brand.contactUrl}>Contact Page</a></li>
+        <li><span>{brand.hoursSummary}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 {brand.name}. All rights reserved.</p>
+    <p>Greater Brisbane · No Call-Out Fee</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding-top: 52px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 36px;
+    padding-bottom: 40px;
+  }
+
+  .footer-name {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .footer-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 380px;
+  }
+
+  .footer-heading {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--navy);
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-ink);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 820px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .footer-bottom {
+      padding: 20px 18px;
+    }
+  }
+</style>

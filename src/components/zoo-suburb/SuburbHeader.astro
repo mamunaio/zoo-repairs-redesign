@@ -1,0 +1,372 @@
+---
+import type { SuburbPageData } from '../../data/suburbs/calamvale';
+
+interface Props {
+  brand: SuburbPageData['brand'];
+}
+
+const { brand } = Astro.props;
+
+const navLinks = [
+  { label: 'Services', href: '#services' },
+  { label: 'Why Zoo Repairs', href: '#why-us' },
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'FAQ', href: '#faq' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="https://www.zoorepairs.com.au/" class="brand-link">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong class="brand-name disp">{brand.name}</strong>
+        <span class="brand-sub">Brisbane &amp; Southside</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      {navLinks.map((item) => (
+        <a class="navlink" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <a class="phone-pill" href={`tel:${brand.phoneTel}`} aria-label={`Call ${brand.phoneDisplay}`}>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>{brand.phoneDisplay}</span>
+      </a>
+      <a class="btn btn-navy nav-quote" href={brand.quoteUrl}>Get a Quote</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+    <div class="wrap">
+      <nav aria-label="Mobile navigation" class="mobile-nav-list">
+        {navLinks.map((item) => (
+          <a class="mobile-nav-link" href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+      <div class="mobile-nav-ctas">
+        <a class="btn btn-primary" href={`tel:${brand.phoneTel}`}>Call {brand.phoneDisplay}</a>
+        <a class="btn btn-outline" href={brand.quoteUrl}>Request a Quote</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector('.menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('mobile-drawer-backdrop');
+    if (!btn || !drawer || !backdrop) return;
+
+    const closeDrawer = (restoreFocus = false) => {
+      btn.setAttribute('aria-expanded', 'false');
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      document.body.style.overflow = '';
+      window.setTimeout(() => {
+        if (btn.getAttribute('aria-expanded') === 'false') {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, 240);
+      if (restoreFocus) btn.focus();
+    };
+
+    const openDrawer = () => {
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        drawer.classList.add('is-open');
+        backdrop.classList.add('is-open');
+        const firstLink = drawer.querySelector('a');
+        if (firstLink) firstLink.focus();
+      });
+    };
+
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) closeDrawer(false);
+      else openDrawer();
+    });
+
+    backdrop.addEventListener('click', () => closeDrawer(true));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        closeDrawer(true);
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => closeDrawer(false));
+    });
+  })();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 74px;
+  }
+
+  .brand-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #ffffff;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .navlink {
+    position: relative;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-body);
+    padding: 8px 2px;
+    transition: color 180ms ease;
+    white-space: nowrap;
+  }
+
+  .navlink::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .navlink:hover {
+    color: var(--accent-ink);
+  }
+
+  .navlink:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .phone-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: border-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .phone-pill svg {
+    color: var(--accent);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .phone-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: translateY(-1px);
+  }
+
+  .phone-pill:hover svg {
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  .nav-quote {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
+    border-radius: var(--radius-pill);
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    cursor: pointer;
+    padding: 0 11px;
+  }
+
+  .menu-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 74px 0 0 0;
+    background: rgba(15, 23, 42, 0.36);
+    opacity: 0;
+    transition: opacity 220ms ease;
+    z-index: 45;
+  }
+
+  .drawer-backdrop.is-open {
+    opacity: 1;
+  }
+
+  .mobile-drawer {
+    position: relative;
+    z-index: 50;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    padding: 16px 0 22px;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-drawer.is-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-nav-list {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+
+  .mobile-nav-link {
+    padding: 11px 4px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--navy);
+  }
+
+  .mobile-nav-ctas {
+    display: grid;
+    gap: 10px;
+  }
+
+  @media (max-width: 1040px) {
+    .nav-links {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .phone-pill,
+    .nav-quote {
+      display: none;
+    }
+    .brand-name {
+      font-size: 16px;
+    }
+  }
+</style>

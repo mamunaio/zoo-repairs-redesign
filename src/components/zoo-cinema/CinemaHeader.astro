@@ -1,0 +1,87 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { brand, navLinks } = cinemaHomepageData;
+---
+
+<header class="zr-nav">
+  <div class="zr-container zr-nav-inner">
+    <a class="zr-logo" href="#" aria-label="Zoo Computer Repairs homepage">
+      <img
+        src="/images/zoo-logo.png"
+        alt="Zoo Computer Repairs"
+        class="zr-logo-img"
+        width="168"
+        height="48"
+      />
+    </a>
+
+    <nav class="zr-navlinks" aria-label="Primary navigation">
+      {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <div class="zr-navright">
+      <a class="btn sm zr-nav-phone-btn" href={`tel:${brand.phoneTel}`}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+        </svg>
+        <span>{brand.phoneDisplay}</span>
+      </a>
+      <a class="btn primary sm zr-nav-quote-btn" href={brand.quoteUrl}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+        <span>Laptop/Mac Quote</span>
+      </a>
+      <button
+        type="button"
+        class="zr-toggle"
+        aria-expanded="false"
+        aria-controls="zr-mobile-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+  <div class="zr-prog" id="zr-prog" aria-hidden="true"></div>
+</header>
+
+<div id="zr-mobile-drawer" class="zr-drawer" aria-hidden="true">
+  {navLinks.map((link) => (
+    <a class="zr-drawer-link" href={link.href}>
+      {link.label}
+    </a>
+  ))}
+  <div class="zr-drawer-actions">
+    <a class="btn" href={`tel:${brand.phoneTel}`}>Call {brand.phoneDisplay}</a>
+    <a class="btn primary" href={brand.quoteUrl}>Laptop/Mac Quote</a>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector('.zr-toggle');
+    const drawer = document.getElementById('zr-mobile-drawer');
+    if (!toggle || !drawer) return;
+
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+      drawer.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  })();
+</script>

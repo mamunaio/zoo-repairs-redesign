@@ -1,0 +1,125 @@
+---
+import '../styles/zoo-light.css';
+import '../styles/zoo-motion.css';
+import type { SuburbPageData } from '../data/suburbs/calamvale';
+import SuburbHeader from '../components/zoo-suburb/SuburbHeader.astro';
+import SuburbFooter from '../components/zoo-suburb/SuburbFooter.astro';
+
+interface Props {
+  data: SuburbPageData;
+}
+
+const { data } = Astro.props;
+
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ComputerStore',
+      '@id': 'https://www.zoorepairs.com.au/#organization',
+      name: data.brand.name,
+      url: 'https://www.zoorepairs.com.au/',
+      telephone: data.brand.phoneTel,
+      areaServed: {
+        '@type': 'Place',
+        name: `${data.suburbName}, ${data.state} ${data.postcode}`,
+      },
+    },
+    {
+      '@type': 'Service',
+      name: `Computer Repairs ${data.suburbName}`,
+      serviceType: 'Computer Repair Service',
+      provider: { '@id': 'https://www.zoorepairs.com.au/#organization' },
+      areaServed: `${data.suburbName}, ${data.state} ${data.postcode}`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: data.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.zoorepairs.com.au/' },
+        { '@type': 'ListItem', position: 2, name: 'Suburbs', item: data.localRelevance.allSuburbsUrl },
+        { '@type': 'ListItem', position: 3, name: `Computer Repairs ${data.suburbName}`, item: data.seo.canonical },
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{data.seo.title}</title>
+    <meta name="description" content={data.seo.description} />
+    <link rel="canonical" href={data.seo.canonical} />
+    <meta property="og:title" content={data.seo.title} />
+    <meta property="og:description" content={data.seo.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('zoo-anim-ready');
+      }
+    </script>
+  </head>
+  <body>
+    <SuburbHeader brand={data.brand} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SuburbFooter brand={data.brand} />
+    <script is:inline>
+      (() => {
+        const els = document.querySelectorAll('[data-reveal]');
+        if (!els.length) return;
+        const show = (el) => el.classList.add('is-visible');
+        if (
+          !document.documentElement.classList.contains('zoo-anim-ready') ||
+          !('IntersectionObserver' in window)
+        ) {
+          els.forEach(show);
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                show(entry.target);
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+        );
+        els.forEach((el) => io.observe(el));
+        // Failsafe so no element can ever remain invisible
+        window.setTimeout(() => {
+          els.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 1.15) show(el);
+          });
+        }, 900);
+      })();
+    </script>
+  </body>
+</html>

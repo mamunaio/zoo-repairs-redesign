@@ -1,0 +1,25 @@
+---
+import ZooHomeLayout from '../../layouts/ZooHomeLayout.astro';
+import HomeHero from '../../components/zoo-home/HomeHero.astro';
+import HomeTicker from '../../components/zoo-home/HomeTicker.astro';
+import HomeServices from '../../components/zoo-home/HomeServices.astro';
+import HomeApproach from '../../components/zoo-home/HomeApproach.astro';
+import HomeProcess from '../../components/zoo-home/HomeProcess.astro';
+import HomeReviews from '../../components/zoo-home/HomeReviews.astro';
+import HomeCoverage from '../../components/zoo-home/HomeCoverage.astro';
+import HomeFinalCta from '../../components/zoo-home/HomeFinalCta.astro';
+import { homePageData } from '../../data/homepage';
+
+const data = homePageData;
+---
+
+<ZooHomeLayout data={data}>
+  <HomeHero hero={data.hero} brand={data.brand} />
+  <HomeTicker items={data.tickerItems} />
+  <HomeServices services={data.services} />
+  <HomeApproach approach={data.approach} />
+  <HomeProcess process={data.process} />
+  <HomeReviews reviews={data.reviews} />
+  <HomeCoverage coverage={data.coverage} brand={data.brand} />
+  <HomeFinalCta finalCta={data.finalCta} brand={data.brand} />
+</ZooHomeLayout>

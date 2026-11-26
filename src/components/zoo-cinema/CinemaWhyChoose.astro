@@ -1,0 +1,190 @@
+---
+// Why Choose Zoo Computer Repairs + Frequently Asked Questions
+
+const pillars = [
+  {
+    num: '01',
+    icon: 'wallet',
+    title: 'Affordable & Extraordinary Service',
+    p1: 'We understand how much rising living costs and inflation affect everyday budgets. Whenever possible, we recommend reliable, credible free software alternatives instead of costly paid licences—saving you money without ever compromising repair quality.',
+    p2: 'Our service packages are built around real people across Brisbane Southside, Northside, Eastern and Western suburbs—as well as Logan, Ipswich, Redland, Inner City, and Moreton Bay.',
+  },
+  {
+    num: '02',
+    icon: 'calendar',
+    title: 'Personalized Year-Round Service',
+    p1: 'Every customer gets straightforward, one-on-one advice across Greater Brisbane (Logan, Ipswich, Moreton Bay, Redland, and Inner City) for computer repairs, diagnostics, upgrades, and part replacements.',
+    p2: 'Because you rely on your computer every day of the year, we stay available 7 days a week—including weekends and public holidays—so computer troubles never leave you waiting until Monday.',
+  },
+  {
+    num: '03',
+    icon: 'shield',
+    title: 'Experience Counts',
+    p1: 'Backed by Microsoft Certified Professionals who have worked with leading IT firms, we diagnose Windows errors, hardware failures, and performance issues far faster than generalist repairers.',
+    p2: 'Some malware acts as a “silent performer,” quietly collecting data in the background without obvious signs. Our technicians know how to track down and remove hidden threats alongside everyday viruses.',
+  },
+  {
+    num: '04',
+    icon: 'laptop',
+    title: 'Full Range of Computer Services',
+    p1: 'We repair all makes and models of desktops and laptops—including Acer, Lenovo, IBM, HP, Panasonic, Dell, Compaq, Samsung, Toshiba, Sony, and Apple Mac. Even older, sluggish systems can often be restored to run like new.',
+    p2: 'Whenever performance drops or hardware fails, you can count on fast, dependable local repairs across Greater Brisbane, Logan, Inner City, Redland, Moreton Bay, and Ipswich.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you charge a call-out fee or extra on weekends and public holidays?',
+    a: 'No. We charge no call-out fee and no public holiday surcharges—just one clear, fixed hourly rate across Greater Brisbane, 7 days a week.',
+  },
+  {
+    q: 'Can you come to my home or office, or do I need to drop my computer off?',
+    a: 'You can choose whichever is easiest for you: drop your device off, book an onsite visit to your home or small business, or use our secure remote support for software fixes without leaving home.',
+  },
+  {
+    q: 'Which areas around Brisbane do you service?',
+    a: 'We cover all of Greater Brisbane—including Northside, Southside, Eastern and Western suburbs, Inner City, Logan, Ipswich, Moreton Bay, and Redland City.',
+  },
+  {
+    q: 'Do you repair both Windows PCs and Apple Macs / MacBooks?',
+    a: 'Yes. We repair, tune up, and upgrade Windows desktops and laptops from all major brands (ASUS, Dell, HP, Lenovo, Acer, Toshiba, Razer, Sony) as well as Apple iMacs and MacBooks.',
+  },
+  {
+    q: 'Do you provide insurance reports for storm or water damage?',
+    a: 'Yes. If your laptop, desktop, or Mac has been affected by an electrical storm or liquid spill, we can inspect the hardware and prepare an insurance assessment report.',
+  },
+  {
+    q: 'Will you help me save money on software instead of pushing expensive licences?',
+    a: 'Yes. Our technicians stay up to date with trusted, credible free software alternatives and will always recommend cost-effective options where they fit your needs.',
+  },
+];
+---
+
+<section class="zr-section zr-why-section" id="why-choose" aria-labelledby="why-choose-heading">
+  <div class="zr-container">
+    <!-- Section Header -->
+    <div class="zr-why-head">
+      <p class="zr-about-kicker">Why Choose Zoo Computer Repairs</p>
+      <h2 class="zr-why-title" id="why-choose-heading">
+        Built around honest pricing, certified experience &amp; 7-day local care.
+      </h2>
+    </div>
+
+    <!-- 4 Authority Pillars (2x2 Clear Glass Bento Grid) -->
+    <div class="zr-why-grid">
+      {pillars.map((item) => (
+        <article class="zr-why-card">
+          <div class="zr-why-card-top">
+            <span class="zr-why-icon" aria-hidden="true">
+              {item.icon === 'wallet' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="M6 12h.01M18 12h.01" />
+                </svg>
+              )}
+              {item.icon === 'calendar' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              )}
+              {item.icon === 'shield' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              )}
+              {item.icon === 'laptop' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <line x1="2" y1="20" x2="22" y2="20" />
+                </svg>
+              )}
+            </span>
+            <span class="zr-why-num">{item.num}</span>
+          </div>
+
+          <h3 class="zr-why-card-title">{item.title}</h3>
+          <p class="zr-why-card-p">{item.p1}</p>
+          <p class="zr-why-card-p zr-why-card-p--muted">{item.p2}</p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Frequently Asked Questions (Dark-Slate Split Accordion) -->
+    <div class="zr-faq-shell" aria-labelledby="faq-heading">
+      <div class="zr-faq-intro">
+        <span class="zr-about-pill">Quick Answers</span>
+        <h3 class="zr-faq-title" id="faq-heading">Frequently Asked Questions</h3>
+        <p class="zr-faq-sub">
+          Straight answers about our pricing, Brisbane coverage, weekend availability, and what to expect when you book a repair.
+        </p>
+      </div>
+
+      <div class="zr-faq-list" data-faq-accordion>
+        {faqs.map((faq, idx) => (
+          <div class:list={['zr-faq-item', idx === 0 && 'is-open']} data-faq-item>
+            <button
+              type="button"
+              class="zr-faq-q"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              aria-controls={`zr-faq-panel-${idx}`}
+              id={`zr-faq-btn-${idx}`}
+              data-faq-trigger
+            >
+              <span>{faq.q}</span>
+              <span class="zr-faq-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </button>
+            <div
+              class="zr-faq-panel"
+              id={`zr-faq-panel-${idx}`}
+              role="region"
+              aria-labelledby={`zr-faq-btn-${idx}`}
+            >
+              <div class="zr-faq-panel-inner">
+                <p class="zr-faq-a">{faq.a}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.querySelector('[data-faq-accordion]');
+    if (!root) return;
+    const items = Array.from(root.querySelectorAll('[data-faq-item]'));
+
+    items.forEach((item) => {
+      const btn = item.querySelector('[data-faq-trigger]');
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('is-open');
+
+        // Close all items first (strict single-open accordion)
+        items.forEach((other) => {
+          other.classList.remove('is-open');
+          const otherBtn = other.querySelector('[data-faq-trigger]');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked item if it wasn't already open
+        if (!wasOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,99 @@
+---
+import type { SuburbPageData } from '../../data/suburbs/calamvale';
+
+interface Props {
+  suburbName: string;
+  brand: SuburbPageData['brand'];
+}
+
+const { suburbName, brand } = Astro.props;
+---
+
+<section class="final-cta">
+  <div class="wrap cta-inner" data-reveal="up">
+    <p class="cta-kicker">Ready to Get Your Computer Fixed?</p>
+    <h2 class="cta-title">Need computer help in {suburbName}?</h2>
+    <p class="cta-sub">
+      Speak directly with a technician on <strong>{brand.phoneDisplay}</strong> or request a quote online. No call-out fee in {suburbName} — {brand.hoursSummary}.
+    </p>
+    <div class="cta-actions">
+      <a class="btn btn-primary cta-btn" href={`tel:${brand.phoneTel}`}>Call {brand.phoneDisplay}</a>
+      <a class="btn btn-light cta-btn" href={brand.quoteUrl}>Request a Quote <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(600px 280px at 50% 0%, rgba(5, 150, 105, 0.16), transparent 70%),
+      var(--navy);
+    color: #ffffff;
+    padding: 72px 0;
+  }
+
+  .cta-inner {
+    text-align: center;
+    max-width: 720px;
+  }
+
+  .cta-kicker {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6ee7b7;
+  }
+
+  .cta-title {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.12;
+    color: #ffffff;
+  }
+
+  .cta-sub {
+    margin: 0 auto 28px;
+    font-size: 17px;
+    color: #cbd5e1;
+  }
+
+  .cta-sub strong {
+    color: #ffffff;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .cta-btn {
+    min-height: 52px;
+    padding: 0 26px;
+    font-size: 16px;
+  }
+
+  .btn-light {
+    background: #ffffff;
+    color: var(--navy);
+  }
+
+  .btn-light:hover {
+    background: #f1f5f9;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 520px) {
+    .cta-actions {
+      flex-direction: column;
+    }
+    .cta-btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Zoo Repairs — Reusable Motion & Interaction System (Phase 1.3)
+   - Zero external dependencies; GPU-composited (transform + opacity)
+   - Progressive enhancement: content stays visible if JS is disabled
+   - Full prefers-reduced-motion: reduce support
+   ========================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-ui: 280ms;
+  --dur-reveal: 520ms;
+  --reveal-y: 16px;
+}
+
+/* Scroll-triggered reveal states (only hidden when JS marks html.zoo-anim-ready) */
+html.zoo-anim-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y), 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.zoo-anim-ready [data-reveal="scale"] {
+  transform: translate3d(0, 12px, 0) scale(0.98);
+}
+
+html.zoo-anim-ready [data-reveal="down"] {
+  transform: translate3d(0, -10px, 0);
+}
+
+html.zoo-anim-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* Hero coordinated entrance (runs immediately on load without blocking clicks) */
+@keyframes zoo-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zoo-fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zoo-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+html.zoo-anim-ready [data-hero-anim="down"] {
+  opacity: 0;
+  animation: zoo-fade-down 440ms var(--ease-out) var(--delay, 0ms) forwards;
+}
+
+html.zoo-anim-ready [data-hero-anim="up"] {
+  opacity: 0;
+  animation: zoo-fade-up 500ms var(--ease-out) var(--delay, 0ms) forwards;
+}
+
+html.zoo-anim-ready [data-hero-anim="card"] {
+  opacity: 0;
+  animation: zoo-card-in 560ms var(--ease-out) var(--delay, 0ms) forwards;
+}
+
+/* Reduced Motion: disable all entrance/scroll motion cleanly */
+@media (prefers-reduced-motion: reduce) {
+  html.zoo-anim-ready [data-reveal],
+  html.zoo-anim-ready [data-hero-anim] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}

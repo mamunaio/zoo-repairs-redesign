@@ -1,0 +1,71 @@
+---
+import type { SuburbPageData } from '../../data/suburbs/calamvale';
+
+interface Props {
+  items: SuburbPageData['trustBar'];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="trust-bar" aria-label="Zoo Computer Repairs credentials">
+  <div class="wrap trust-grid">
+    {items.map((item, idx) => (
+      <div class="trust-item" data-reveal="up" style={`--delay: ${idx * 60}ms`}>
+        <strong class="trust-val disp">{item.value}</strong>
+        <span class="trust-lbl">{item.label}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .trust-bar {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .trust-item {
+    padding: 10px 14px;
+    border-left: 2px solid var(--accent-border);
+  }
+
+  .trust-val {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .trust-lbl {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 960px) {
+    .trust-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .trust-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .trust-item {
+      padding: 6px 12px;
+    }
+  }
+</style>

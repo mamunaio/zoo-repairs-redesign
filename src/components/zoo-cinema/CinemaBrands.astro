@@ -1,0 +1,64 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { brand } = cinemaHomepageData;
+
+const laptopBrands = [
+  { name: 'ASUS', src: '/images/brands/asus.png', cls: 'zr-brand-wide' },
+  { name: 'Razer', src: '/images/brands/razer.png', cls: 'zr-brand-wide' },
+  { name: 'Toshiba', src: '/images/brands/toshiba.png', cls: 'zr-brand-wide' },
+  { name: 'HP', src: '/images/brands/hp.png', cls: 'zr-brand-round' },
+  { name: 'Acer', src: '/images/brands/acer.png', cls: 'zr-brand-wide' },
+  { name: 'Dell', src: '/images/brands/dell.png', cls: 'zr-brand-round' },
+  { name: 'Lenovo', src: '/images/brands/lenovo.png', cls: 'zr-brand-wide' },
+  { name: 'Sony', src: '/images/brands/sony.png', cls: 'zr-brand-wide zr-brand-invert' },
+];
+---
+
+<section class="zr-section zr-brands-section" id="laptop-repairs" aria-labelledby="laptop-brands-heading">
+  <div class="zr-container">
+    <div class="zr-brands-shell">
+      <div class="zr-brands-head">
+        <div class="zr-brands-copy">
+          <p class="zr-about-kicker">All Major Brands Supported</p>
+          <h2 class="zr-brands-title" id="laptop-brands-heading">Laptop Repairs</h2>
+          <p class="zr-brands-sub">
+            We repair all leading laptop brands across Brisbane—screens, hinges, charging ports, logic boards, and our most requested service: <a class="zr-inline-link" href={brand.quoteUrl}>Laptop Battery Replacement</a>.
+          </p>
+        </div>
+
+        <a class="zr-battery-pill" href={brand.quoteUrl}>
+          <span class="zr-battery-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="18" height="10" rx="2" ry="2" />
+              <line x1="22" y1="11" x2="22" y2="13" />
+              <polygon points="11 9 8.5 12.5 11.5 12.5 10.5 15 13.5 11.5 10.5 11.5 11 9" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <div class="zr-battery-copy">
+            <span class="zr-battery-kicker">Most Popular Service</span>
+            <strong>Laptop Battery Replacement →</strong>
+          </div>
+        </a>
+      </div>
+
+      <div class="zr-brands-grid" role="list" aria-label="Supported laptop brands">
+        {laptopBrands.map((item) => (
+          <div class="zr-brand-tile" role="listitem">
+            <img
+              src={item.src}
+              alt={`${item.name} laptop repairs Brisbane`}
+              class={`zr-brand-logo ${item.cls}`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div class="zr-brands-foot">
+        PLUS APPLE MACBOOK, MICROSOFT SURFACE, MSI &amp; GAMING LAPTOPS · FREE BATTERY &amp; REPAIR QUOTES
+      </div>
+    </div>
+  </div>
+</section>

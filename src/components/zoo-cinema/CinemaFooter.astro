@@ -1,0 +1,49 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { brand, footer } = cinemaHomepageData;
+---
+
+<footer class="cn-footer">
+  <div class="cn-container">
+    <div class="cn-footer-grid">
+      <div>
+        <a class="cn-logo" href="#" aria-label="Zoo Repairs top">
+          <span class="cn-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18" />
+            </svg>
+          </span>
+          <span>{brand.name}</span>
+        </a>
+        <p>{footer.summary}</p>
+      </div>
+
+      <div class="cn-footer-col">
+        <h4>Navigation</h4>
+        <a href="#inside">Inside</a>
+        <a href="#problems">Diagnostics</a>
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+      </div>
+
+      <div class="cn-footer-col">
+        <h4>Contact</h4>
+        <a href={`tel:${brand.phoneTel}`}>{brand.phoneDisplay}</a>
+        <a href={brand.quoteUrl}>Get a quote</a>
+        <a href={brand.contactUrl}>Contact</a>
+      </div>
+
+      <div class="cn-footer-col">
+        <h4>Local &amp; Prototypes</h4>
+        <a href="/computer-repairs-calamvale/">Calamvale (4116)</a>
+        <a href="/v4/">V4 Light Prototype</a>
+      </div>
+    </div>
+
+    <div class="cn-footbottom">
+      <span>© {brand.legalName} · Brisbane</span>
+      <span>{footer.disclaimer}</span>
+    </div>
+  </div>
+</footer>

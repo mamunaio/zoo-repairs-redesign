@@ -1,0 +1,55 @@
+---
+import type { HomePageData } from '../../data/homepage';
+
+interface Props {
+  approach: HomePageData['approach'];
+}
+
+const { approach } = Astro.props;
+---
+
+<section class="section manifesto" id="approach" aria-labelledby="approach-heading">
+  <div class="container manifesto-grid">
+    <div class="reveal">
+      <span class="kicker">{approach.kicker}</span>
+      <h2 id="approach-heading">
+        {approach.headingLine1}<br />
+        <em>
+          {approach.headingEmLine1}<br />
+          {approach.headingEmLine2}
+        </em>
+      </h2>
+      <p class="manifesto-lead">{approach.body}</p>
+      <blockquote class="bigquote">
+        {approach.quote}
+        <small>{approach.quoteAuthor}</small>
+      </blockquote>
+    </div>
+
+    <div class="manifesto-rows reveal" style="--reveal-delay: 100ms;">
+      <div class="manifesto-row">
+        <div class="manifesto-num">01</div>
+        <div>
+          <h3>Plain-English Diagnosis</h3>
+          <p>We explain what is actually happening in clear, everyday language—no confusing tech jargon.</p>
+        </div>
+      </div>
+
+      <div class="manifesto-row">
+        <div class="manifesto-num">02</div>
+        <div>
+          <h3>Honest, Practical Options</h3>
+          <p>You get straightforward advice on whether a repair, upgrade, or replacement makes the most sense.</p>
+        </div>
+      </div>
+
+      <div class="manifesto-row">
+        <div class="manifesto-num">03</div>
+        <div>
+          <h3>Local Support Without the Drama</h3>
+          <p>Friendly, dependable help for Brisbane homes and small offices—focused on getting you back to normal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

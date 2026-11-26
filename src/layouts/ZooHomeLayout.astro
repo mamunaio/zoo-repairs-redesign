@@ -1,0 +1,105 @@
+---
+import '../styles/zoo-home.css';
+import type { HomePageData } from '../data/homepage';
+import HomeHeader from '../components/zoo-home/HomeHeader.astro';
+import HomeFooter from '../components/zoo-home/HomeFooter.astro';
+
+interface Props {
+  data: HomePageData;
+}
+
+const { data } = Astro.props;
+
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ComputerStore',
+      '@id': 'https://www.zoorepairs.com.au/#organization',
+      name: data.brand.legalName,
+      url: data.seo.canonical,
+      telephone: data.brand.phoneTel,
+      areaServed: {
+        '@type': 'City',
+        name: 'Brisbane',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.zoorepairs.com.au/#website',
+      url: data.seo.canonical,
+      name: data.brand.legalName,
+      publisher: { '@id': 'https://www.zoorepairs.com.au/#organization' },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{data.seo.title}</title>
+    <meta name="description" content={data.seo.description} />
+    <link rel="canonical" href={data.seo.canonical} />
+    <meta property="og:title" content={data.seo.title} />
+    <meta property="og:description" content={data.seo.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('zoo-anim-ready');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <HomeHeader brand={data.brand} navLinks={data.navLinks} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <HomeFooter brand={data.brand} footer={data.footer} />
+    <script is:inline>
+      (() => {
+        const els = document.querySelectorAll('.reveal');
+        if (!els.length) return;
+        const show = (el) => el.classList.add('visible');
+        if (
+          !document.documentElement.classList.contains('zoo-anim-ready') ||
+          !('IntersectionObserver' in window)
+        ) {
+          els.forEach(show);
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                show(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        els.forEach((el) => observer.observe(el));
+        window.setTimeout(() => {
+          els.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 1.15) show(el);
+          });
+        }, 900);
+      })();
+    </script>
+  </body>
+</html>

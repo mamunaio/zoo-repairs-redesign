@@ -1,0 +1,334 @@
+---
+import type { SuburbPageData } from '../../data/suburbs/calamvale';
+
+interface Props {
+  hero: SuburbPageData['hero'];
+  brand: SuburbPageData['brand'];
+}
+
+const { hero, brand } = Astro.props;
+---
+
+<section class="hero-section">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="location-badge" data-hero-anim="down" style="--delay: 0ms">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <span>{hero.badge}</span>
+      </p>
+
+      <h1 class="hero-title" data-hero-anim="up" style="--delay: 60ms">
+        {hero.headlinePrefix} <span class="hero-accent">{hero.headlineAccent}</span>
+      </h1>
+
+      <p class="hero-lead" data-hero-anim="up" style="--delay: 120ms">{hero.lead}</p>
+
+      <div class="hero-ctas" data-hero-anim="up" style="--delay: 180ms">
+        <a class="btn btn-primary hero-btn" href={`tel:${brand.phoneTel}`}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Call {brand.phoneDisplay}</span>
+        </a>
+        <a class="btn btn-outline hero-btn" href={brand.quoteUrl}>
+          <span>Get a Free Quote</span>
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <ul class="hero-trust-list" data-hero-anim="up" style="--delay: 240ms">
+        {hero.quickTrust.map((item) => (
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="summary-card" data-hero-anim="card" style="--delay: 140ms">
+        <div class="card-head">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="13" rx="2" />
+              <path d="M6 20h12" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">{hero.summaryCard.title}</h2>
+            <p class="card-sub">{hero.summaryCard.subtitle}</p>
+          </div>
+        </div>
+
+        <dl class="card-rows">
+          {hero.summaryCard.rows.map((row) => (
+            <div class="card-row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="card-footer-actions">
+          <a class="btn btn-navy card-cta" href={brand.quoteUrl}>Request Laptop / Mac Quote</a>
+        </div>
+      </div>
+
+      <div class="floating-badge" data-hero-anim="up" style="--delay: 280ms">
+        <span class="badge-check" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </span>
+        <div>
+          <strong class="badge-title">{hero.summaryCard.badgeTitle}</strong>
+          <span class="badge-sub">{hero.summaryCard.badgeSub}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    padding: 56px 0 72px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 18px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .hero-title {
+    margin: 0 0 18px;
+    font-size: clamp(36px, 4.8vw, 56px);
+    line-height: 1.08;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .hero-accent {
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    margin: 0 0 28px;
+    max-width: 560px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .hero-btn {
+    min-height: 52px;
+    padding: 0 24px;
+    font-size: 16px;
+  }
+
+  .hero-trust-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+  }
+
+  .hero-trust-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-body);
+  }
+
+  .hero-trust-list svg {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .hero-visual {
+    position: relative;
+    padding-bottom: 22px;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .card-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  .card-rows {
+    margin: 18px 0 20px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .card-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .card-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .card-row dt {
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  .card-row dd {
+    margin: 0;
+    color: var(--navy);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .card-cta {
+    width: 100%;
+  }
+
+  .floating-badge {
+    position: absolute;
+    left: -14px;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .badge-check {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .badge-title {
+    display: block;
+    font-size: 14px;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .badge-sub {
+    display: block;
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .floating-badge {
+      position: static;
+      margin-top: 14px;
+    }
+    .hero-visual {
+      padding-bottom: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-section {
+      padding: 36px 0 48px;
+    }
+    .hero-ctas {
+      flex-direction: column;
+    }
+    .hero-btn {
+      width: 100%;
+    }
+    .card-row {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .card-row dd {
+      text-align: left;
+    }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { coverage } = cinemaHomepageData;
+
+const zones = [
+  { name: 'Brisbane Inner City', detail: 'CBD & inner suburbs' },
+  { name: 'Brisbane Southside', detail: 'Calamvale, Sunnybank & surrounds', href: coverage.suburbHref },
+  { name: 'Brisbane Northside', detail: 'North & eastern suburbs' },
+  { name: 'Logan City', detail: 'Home & small business visits' },
+  { name: 'Ipswich & Western', detail: 'Onsite & remote support' },
+  { name: 'Moreton Bay & Redland', detail: '7-day regional coverage' },
+];
+---
+
+<section class="zr-section zr-coverage-section" id="coverage" aria-labelledby="coverage-heading">
+  <div class="zr-container">
+    <div class="zr-cov-shell">
+      <div class="zr-cov-copy">
+        <p class="zr-about-kicker">Service Coverage · 7 Days a Week</p>
+        <h2 class="zr-cov-title" id="coverage-heading">
+          Greater Brisbane, seven days a week.
+        </h2>
+        <p class="zr-hl-lead">
+          Supporting homes and small businesses across Brisbane, Logan, Ipswich, Moreton Bay, and Redland City with practical onsite, drop-off, and secure remote computer repairs.
+        </p>
+
+        <a class="zr-cov-suburb-link" href={coverage.suburbHref}>
+          <span class="zr-cov-pin" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </span>
+          <span>View Calamvale (4116) Local Service Page →</span>
+        </a>
+      </div>
+
+      <div class="zr-cov-zones" role="list" aria-label="Greater Brisbane service zones">
+        {zones.map((zone) => (
+          zone.href ? (
+            <a class="zr-zone-card zr-zone-card--link" href={zone.href} role="listitem">
+              <span class="zr-zone-dot" aria-hidden="true"></span>
+              <div>
+                <strong>{zone.name} ↗</strong>
+                <span>{zone.detail}</span>
+              </div>
+            </a>
+          ) : (
+            <div class="zr-zone-card" role="listitem">
+              <span class="zr-zone-dot" aria-hidden="true"></span>
+              <div>
+                <strong>{zone.name}</strong>
+                <span>{zone.detail}</span>
+              </div>
+            </div>
+          )
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

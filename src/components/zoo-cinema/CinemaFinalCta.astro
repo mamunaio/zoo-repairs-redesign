@@ -1,0 +1,201 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { brand, contact } = cinemaHomepageData;
+---
+
+<section class="zr-section zr-final-section" id="contact" aria-labelledby="contact-heading">
+  <div class="zr-container">
+    <!-- Grand Closing Dark-Slate CTA Banner -->
+    <div class="zr-cta-banner">
+      <div class="zr-cta-glow" aria-hidden="true"></div>
+
+      <div class="zr-cta-content">
+        <span class="zr-about-pill" id="contact-heading">Greater Brisbane · Open 7 Days a Week</span>
+
+        <a class="zr-cta-phone" href={`tel:${brand.phoneTel}`}>
+          {brand.phoneDisplay}
+        </a>
+
+        <ul class="zr-cta-facts" aria-label="Pricing guarantees">
+          {contact.facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+
+        <p class="zr-cta-lead">
+          Know what is wrong with your PC, laptop, or Mac? Send your fault details through for a fast, accurate quote—or give us a call right now.
+        </p>
+
+        <div class="zr-cta-actions">
+          <a class="btn primary" href={brand.quoteUrl}>
+            <span>Get a Laptop or Mac Quote</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="zr-cta-ghost-btn" href={`tel:${brand.phoneTel}`}>
+            <span class="call-dot" aria-hidden="true"></span>
+            <span>Call {brand.phoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Multi-Column Site Footer -->
+    <footer class="zr-site-footer" aria-label="Site footer">
+      <div class="zr-footer-grid">
+        <div class="zr-footer-brand">
+          <a class="zr-logo zr-footer-logo" href="#top" aria-label="Zoo Computer Repairs — Home">
+            <img
+              src="/images/zoo-logo.png"
+              alt="Zoo Computer Repairs"
+              class="zr-logo-img"
+              width="148"
+              height="38"
+              loading="lazy"
+            />
+          </a>
+          <p class="zr-footer-about">
+            20 years of honest, dependable PC, laptop, and Mac repairs across Greater Brisbane. Microsoft Certified leadership, no call-out fee, and 7-day support.
+          </p>
+        </div>
+
+        <div class="zr-footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Computer Services</a></li>
+            <li><a href="#laptop-repairs">Laptop Repairs</a></li>
+            <li><a href="#trust">Google Reviews</a></li>
+            <li><a href="#why-choose">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="zr-footer-col">
+          <h4>Service Areas</h4>
+          <ul>
+            <li><a href="/computer-repairs-calamvale/">Calamvale (4116)</a></li>
+            <li><a href="#coverage">Brisbane Southside &amp; Northside</a></li>
+            <li><a href="#coverage">Logan &amp; Ipswich</a></li>
+            <li><a href="#coverage">Moreton Bay &amp; Redland City</a></li>
+            <li><a href="https://www.zoorepairs.com.au/remote-computer-support/">Remote Computer Support</a></li>
+          </ul>
+        </div>
+
+        <div class="zr-footer-col">
+          <h4>Direct Contact</h4>
+          <ul>
+            <li><a href={`tel:${brand.phoneTel}`}>Phone: {brand.phoneDisplay}</a></li>
+            <li><a href={brand.quoteUrl}>Online Laptop/Mac Quote</a></li>
+            <li><a href={brand.siteUrl} target="_blank" rel="noopener">zoorepairs.com.au</a></li>
+            <li><span>Open 7 Days · Weekends &amp; After Hours</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="zr-footer-bottom">
+        <span>© {brand.legalName} · Greater Brisbane, QLD</span>
+        <div class="zr-footer-bottom-links">
+          <a href="/computer-repairs-calamvale/">Calamvale (4116)</a>
+          <a href="/v4/">V4 Light Prototype</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Open-Canvas Animated Calligraphy Signature + Giant Recessed Wordmark -->
+    <div class="zr-sig-open" id="zr-signature" aria-hidden="true">
+      <div class="zr-sig-lockup">
+        <div class="zr-sig-script-row">
+          <span class="zr-sig-seal" title="Zoo Computer Repairs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <line x1="9" y1="1" x2="9" y2="4" />
+              <line x1="15" y1="1" x2="15" y2="4" />
+              <line x1="9" y1="20" x2="9" y2="23" />
+              <line x1="15" y1="20" x2="15" y2="23" />
+              <line x1="20" y1="9" x2="23" y2="9" />
+              <line x1="20" y1="14" x2="23" y2="14" />
+              <line x1="1" y1="9" x2="4" y2="9" />
+              <line x1="1" y1="14" x2="4" y2="14" />
+            </svg>
+          </span>
+          <span class="zr-sig-script">Zoo Repairs</span>
+        </div>
+        <div class="zr-sig-meta">
+          <span>GREATER BRISBANE</span>
+          <span class="zr-sig-meta-dot"></span>
+          <span>EST. 20 YEARS</span>
+        </div>
+      </div>
+
+      <div class="zr-sig-wordmark-wrap" id="zr-sig-wrap">
+        <div class="zr-sig-wordmark" id="zr-sig-wordmark">
+          <span class="zr-sig-base" id="zr-sig-base">ZOO REPAIRS</span>
+          <span class="zr-sig-lit">ZOO REPAIRS</span>
+        </div>
+        <div class="zr-sig-floor-shadow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const stage = document.getElementById('zr-signature');
+    const wrap = document.getElementById('zr-sig-wrap');
+    const word = document.getElementById('zr-sig-wordmark');
+    const base = document.getElementById('zr-sig-base');
+    if (!stage || !wrap || !word || !base) return;
+
+    // Exact mathematical fit to 100% of footer container width
+    const fitWordmark = () => {
+      const targetW = wrap.clientWidth;
+      if (!targetW) return;
+      word.style.fontSize = '100px';
+      const measuredW = base.getBoundingClientRect().width;
+      if (measuredW > 0) {
+        const fitted = (100 * (targetW / measuredW)) * 0.995;
+        word.style.fontSize = `${fitted.toFixed(2)}px`;
+      }
+    };
+
+    fitWordmark();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitWordmark);
+    }
+    window.addEventListener('resize', fitWordmark);
+
+    // Trigger calligraphy writing animation when scrolled into view
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              stage.classList.add('is-written');
+              io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      io.observe(stage);
+    } else {
+      stage.classList.add('is-written');
+    }
+
+    // Cursor-tracking glow inside the giant ZOO REPAIRS letters
+    stage.addEventListener('pointerenter', () => {
+      stage.classList.add('is-hovering');
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      stage.classList.remove('is-hovering');
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      const rect = word.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      word.style.setProperty('--lx', `${x.toFixed(1)}px`);
+      word.style.setProperty('--ly', `${y.toFixed(1)}px`);
+    });
+  })();
+</script>

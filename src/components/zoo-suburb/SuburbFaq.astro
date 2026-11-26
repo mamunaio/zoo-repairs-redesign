@@ -1,0 +1,144 @@
+---
+import type { SuburbFaqItem } from '../../data/suburbs/calamvale';
+
+interface Props {
+  suburbName: string;
+  faqs: SuburbFaqItem[];
+}
+
+const { suburbName, faqs } = Astro.props;
+---
+
+<section id="faq" class="section section-soft">
+  <div class="wrap faq-wrap">
+    <div class="faq-head" data-reveal="up">
+      <p class="section-kicker">Frequently Asked Questions</p>
+      <h2 class="section-title">Common questions in {suburbName}</h2>
+    </div>
+
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0} data-reveal="up" style={`--delay: ${Math.min(idx, 4) * 50}ms`}>
+          <summary class="faq-q">
+            <span>{item.question}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p class="faq-a">{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.faq-item').forEach((details) => {
+      const summary = details.querySelector('summary');
+      const content = details.querySelector('.faq-body');
+      if (!summary || !content || !details.animate) return;
+      let anim = null;
+      let isClosing = false;
+      let isExpanding = false;
+
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        details.style.overflow = 'hidden';
+        if (isClosing || !details.open) {
+          details.style.height = `${details.offsetHeight}px`;
+          details.open = true;
+          requestAnimationFrame(() => {
+            isExpanding = true;
+            const startH = `${details.offsetHeight}px`;
+            const endH = `${summary.offsetHeight + content.offsetHeight}px`;
+            if (anim) anim.cancel();
+            anim = details.animate({ height: [startH, endH] }, { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            anim.onfinish = () => {
+              details.style.height = details.style.overflow = '';
+              anim = null;
+              isExpanding = false;
+            };
+          });
+        } else if (isExpanding || details.open) {
+          isClosing = true;
+          const startH = `${details.offsetHeight}px`;
+          const endH = `${summary.offsetHeight}px`;
+          if (anim) anim.cancel();
+          anim = details.animate({ height: [startH, endH] }, { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+          anim.onfinish = () => {
+            details.open = false;
+            details.style.height = details.style.overflow = '';
+            anim = null;
+            isClosing = false;
+          };
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .faq-wrap {
+    max-width: 880px;
+  }
+
+  .faq-head {
+    margin-bottom: 28px;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    padding: 0 22px;
+    transition: border-color 0.18s ease;
+  }
+
+  .faq-item[open] {
+    border-color: var(--accent);
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 0;
+    font-family: var(--font-head);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--accent-ink);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+</style>

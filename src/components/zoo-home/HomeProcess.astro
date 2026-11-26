@@ -1,0 +1,54 @@
+---
+import type { HomePageData } from '../../data/homepage';
+
+interface Props {
+  process: HomePageData['process'];
+}
+
+const { process } = Astro.props;
+---
+
+<section class="section" id="process" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="sectionhead reveal">
+      <div>
+        <span class="kicker">{process.kicker}</span>
+        <h2 id="process-heading">
+          {process.headingLine1}<br />{process.headingLine2}
+        </h2>
+      </div>
+      <p>{process.intro}</p>
+    </div>
+
+    <div class="process-rail">
+      {process.steps.map((step, idx) => (
+        <div class="step reveal" style={`--reveal-delay: ${idx * 80}ms;`}>
+          <div class="step-header">
+            <div class="stepicon" aria-hidden="true">
+              {idx === 0 && (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              )}
+              {idx === 1 && (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              )}
+              {idx === 2 && (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              )}
+            </div>
+            <span class="stepnum">0{idx + 1}</span>
+          </div>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

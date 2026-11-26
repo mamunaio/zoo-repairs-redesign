@@ -1,0 +1,14 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="ticker" role="region" aria-label="Key service highlights">
+  <div class="tickertrack">
+    {items.map((item) => <span>{item}</span>)}
+    {items.map((item) => <span aria-hidden="true">{item}</span>)}
+  </div>
+</div>

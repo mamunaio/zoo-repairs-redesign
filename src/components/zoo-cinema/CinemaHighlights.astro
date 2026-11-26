@@ -1,0 +1,104 @@
+---
+import { cinemaHomepageData } from '../../data/cinema-homepage';
+
+const { brand } = cinemaHomepageData;
+---
+
+<section class="zr-section zr-highlights-section" id="upgrades" aria-label="PC Hardware Upgrades and Repair Pricing">
+  <div class="zr-container">
+    <div class="zr-hl-stack">
+      <!-- Block 1: PC and Hardware Upgrade -->
+      <article class="zr-hl-card">
+        <div class="zr-hl-copy">
+          <p class="zr-about-kicker">Hardware &amp; Setup</p>
+          <h2 class="zr-hl-title">PC and Hardware Upgrade</h2>
+          <p class="zr-hl-lead">
+            Need a faster desktop PC or a hard drive and SSD upgrade for your Mac? Our technicians handle every step of installing your new components safely, so you never have to worry about doing it yourself.
+          </p>
+          <p class="zr-hl-body">
+            We also configure home networks and Wi-Fi so your internet runs smoothly across every room. Bought a brand-new computer and want everything transferred, updated, and ready to go? Drop by our workshop or call us for complete setup assistance.
+          </p>
+
+          <ul class="zr-hl-pills" aria-label="Upgrade highlights">
+            <li>PC &amp; Mac SSD / Drive Upgrades</li>
+            <li>New Component Installation</li>
+            <li>Home Network &amp; New PC Setup</li>
+          </ul>
+        </div>
+
+        <div class="zr-hl-media-col">
+          <div class="zr-hl-photo-frame">
+            <img
+              src="/images/hardware-upgrade.jpg"
+              alt="Technician upgrading desktop PC hardware and storage components on a clean workbench"
+              class="zr-hl-photo"
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="zr-hl-photo-tag">PC &amp; Mac Hardware · Brisbane</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Block 2: Best Computer Repair Prices Guaranteed -->
+      <article class="zr-hl-card zr-hl-card--reverse">
+        <div class="zr-hl-media-col zr-hl-media-stack">
+          <div class="zr-hl-photo-frame">
+            <img
+              src="/images/repair-workshop.jpg"
+              alt="Certified Brisbane technician repairing laptop and MacBook hardware on a diagnostic bench"
+              class="zr-hl-photo"
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="zr-hl-photo-tag">7 Days · Onsite, Drop-Off &amp; Remote</span>
+          </div>
+
+          <div class="zr-hl-dark-callout">
+            <div class="zr-hl-callout-item">
+              <span class="zr-hl-callout-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+              <div>
+                <strong>Certified IT Technicians</strong>
+                <span>Honest pricing, no call-out fee &amp; ongoing post-repair advice</span>
+              </div>
+            </div>
+            <div class="zr-hl-callout-item">
+              <span class="zr-hl-callout-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </span>
+              <div>
+                <strong>Storm &amp; Water Damage Reports</strong>
+                <span>Insurance-ready assessment reports for laptops, PCs &amp; Macs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zr-hl-copy">
+          <p class="zr-about-kicker">Transparent Pricing · 7-Day Support</p>
+          <h2 class="zr-hl-title">Best Computer Repair Prices Guaranteed!</h2>
+          <p class="zr-hl-lead">
+            As your go-to local computer repair team in Brisbane, we combine competitive fixed pricing with attentive, reliable service. Alongside workshop drop-off and onsite visits, we offer secure remote PC support so many software issues can be resolved without leaving home—7 days a week, including weekends. Need <a class="zr-inline-link" href="#services">laptop</a> or <a class="zr-inline-link" href="#services">MacBook repair</a>? We handle that too.
+          </p>
+          <p class="zr-hl-body">
+            Whether you drop your device off or book a technician to your home or office, our certified IT specialists bring years of hands-on experience and free ongoing advice for every customer. Read our customer reviews, then visit or call us today. We also prepare <a class="zr-inline-link" href={brand.quoteUrl}>insurance reports for storm or electrical damage</a>—including liquid and water damage on laptops and Macs.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

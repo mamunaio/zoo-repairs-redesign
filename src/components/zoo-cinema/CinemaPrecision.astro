@@ -1,0 +1,117 @@
+---
+// Verified Google Reviews — Full-Width Smooth Right-to-Left Marquee (#trust)
+
+const googleReviews = [
+  {
+    name: 'Nathan Holm',
+    initial: 'N',
+    color: '#2563eb',
+    time: '3 years ago',
+    text: 'Really happy with the service. Unfortunately my PC had come to the end of its life. Greg gave helpful advice on a replacement platform to meet my computing needs.',
+  },
+  {
+    name: 'Nathan King',
+    initial: 'N',
+    color: '#0f766e',
+    time: '3 years ago',
+    text: 'Having dealt with a number of questionable repair people, I was shocked at how quick, flexible and affordable these guys were. Definitely the team to call when repairs are needed.',
+  },
+  {
+    name: 'Janese Hepi',
+    initial: 'J',
+    color: '#ea580c',
+    time: '3 years ago',
+    text: 'Great customer service, personable and patient. Robert was flexible and worked with us to get our game going. Cannot thank him enough for this great service—well priced and outstanding.',
+  },
+  {
+    name: 'Brenda King',
+    initial: 'B',
+    color: '#047857',
+    time: '3 years ago',
+    text: 'Absolutely brilliant. Fixed all my problems and always there to help when I need it. A big, big thank you to Robert.',
+  },
+  {
+    name: 'Lou Zylstra',
+    initial: 'L',
+    color: '#9333ea',
+    time: '3 years ago',
+    text: 'Robert did a remote support session with me and solved a lot of the issues on the same day. Thank you for having patience with me getting the remote support session going.',
+  },
+  {
+    name: 'Robyn Clarke',
+    initial: 'R',
+    color: '#0369a1',
+    time: '4 years ago',
+    text: 'The service is excellent—friendly and patient despite not having any computer experience. Thanks Robert, you moved me over to Gmail from my BigPond smoothly.',
+  },
+  {
+    name: 'Cecilia Ward',
+    initial: 'C',
+    color: '#c2410c',
+    time: '3 years ago',
+    text: 'Always had prompt, excellent service from these guys.',
+  },
+];
+---
+
+<section class="zr-section zr-reviews-section" id="trust" aria-labelledby="reviews-heading">
+  <div class="zr-container">
+    <!-- Open Editorial Header (breaks visual repetition from FAQ split above) -->
+    <div class="zr-rev-header">
+      <div class="zr-rev-header-left">
+        <p class="zr-about-kicker">Verified Google Reviews</p>
+        <h2 class="zr-rev-title" id="reviews-heading">Loved by Brisbane locals.</h2>
+      </div>
+
+      <div class="zr-rev-summary-pill">
+        <span class="zr-rev-gicon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3a7.17 7.17 0 0 1-10.67-3.77H1.4v3.09A12 12 0 0 0 12 24z" />
+            <path fill="#FBBC05" d="M5.39 14.32a7.2 7.2 0 0 1 0-4.64V6.59H1.4a12 12 0 0 0 0 10.82l3.99-3.09z" />
+            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.4 6.59l3.99 3.09A7.17 7.17 0 0 1 12 4.75z" />
+          </svg>
+        </span>
+        <div class="zr-rev-pill-score">
+          <strong>4.7</strong>
+          <span class="zr-rev-stars" aria-label="4.7 out of 5 stars">★★★★★</span>
+        </div>
+        <span class="zr-rev-pill-sep" aria-hidden="true"></span>
+        <span class="zr-rev-pill-count">Based on <b>227 Google reviews</b></span>
+      </div>
+    </div>
+
+    <!-- Container-Aligned Seamless Right-to-Left Marquee (pauses on hover) -->
+    <div class="zr-marquee-viewport" aria-label="Customer reviews ticker">
+      <div class="zr-marquee-track">
+        {[0, 1].map((dup) => (
+          <div class="zr-marquee-group" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {googleReviews.map((rev) => (
+              <article class="zr-mrev-card">
+                <div class="zr-rev-card-top">
+                  <span class="zr-rev-avatar" style={`background:${rev.color}`} aria-hidden="true">
+                    {rev.initial}
+                  </span>
+                  <div class="zr-rev-author">
+                    <strong>{rev.name}</strong>
+                    <span>{rev.time}</span>
+                  </div>
+                  <svg class="zr-rev-mini-g" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z" />
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3a7.17 7.17 0 0 1-10.67-3.77H1.4v3.09A12 12 0 0 0 12 24z" />
+                    <path fill="#FBBC05" d="M5.39 14.32a7.2 7.2 0 0 1 0-4.64V6.59H1.4a12 12 0 0 0 0 10.82l3.99-3.09z" />
+                    <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.4 6.59l3.99 3.09A7.17 7.17 0 0 1 12 4.75z" />
+                  </svg>
+                </div>
+
+                <div class="zr-rev-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="zr-rev-card-quote">“{rev.text}”</p>
+                <div class="zr-rev-card-foot">Verified Customer · Google</div>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

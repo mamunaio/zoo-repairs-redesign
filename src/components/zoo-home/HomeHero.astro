@@ -1,0 +1,160 @@
+---
+import type { HomePageData } from '../../data/homepage';
+
+interface Props {
+  hero: HomePageData['hero'];
+  brand: HomePageData['brand'];
+}
+
+const { hero, brand } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="herocopy reveal">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>{hero.eyebrow}</span>
+      </div>
+      <h1 id="hero-heading">
+        {hero.headlineLine1}
+        <span class="accent-text">{hero.headlineLine2}</span>
+      </h1>
+      <p class="hero-lead">{hero.lead}</p>
+      <div class="heroactions">
+        <a class="btn accent" href={brand.quoteUrl}>{hero.primaryCta}</a>
+        <a class="btn" href={`tel:${brand.phoneTel}`}>{hero.secondaryCta}</a>
+      </div>
+      <div class="hero-trust">
+        <span class="hero-trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          700+ reviews*
+        </span>
+        <span class="hero-trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          No call-out fee*
+        </span>
+        <span class="hero-trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Brisbane local
+        </span>
+      </div>
+    </div>
+
+    <div class="hero-bento reveal" style="--reveal-delay: 100ms;">
+      <div class="hero-bento-main">
+        <div class="hb-top">
+          <span class="hb-kicker">CLEAR ADVICE · REAL SOLUTIONS</span>
+          <span class="hb-live">
+            <span class="hb-live-dot" aria-hidden="true"></span>
+            7 Days
+          </span>
+        </div>
+
+        <div class="hb-visual" aria-hidden="true">
+          <svg class="hb-svg" viewBox="0 0 440 210" fill="none">
+            <defs>
+              <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#193268" />
+                <stop offset="100%" stop-color="#3656ff" />
+              </linearGradient>
+              <linearGradient id="deckGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d7e0f2" />
+                <stop offset="100%" stop-color="#b4c2de" />
+              </linearGradient>
+            </defs>
+            <!-- Ambient concentric arcs -->
+            <circle cx="220" cy="105" r="95" stroke="rgba(54,86,255,0.14)" stroke-dasharray="4 6" stroke-width="1.2" />
+            <circle cx="220" cy="105" r="64" stroke="rgba(54,86,255,0.22)" stroke-width="1.2" />
+            <!-- Laptop body -->
+            <rect x="108" y="34" width="224" height="134" rx="14" fill="#0b1324" />
+            <rect x="116" y="42" width="208" height="118" rx="9" fill="url(#screenGrad)" />
+            <!-- Clean UI bars inside screen -->
+            <rect x="132" y="58" width="82" height="10" rx="5" fill="rgba(255,255,255,0.9)" />
+            <rect x="132" y="76" width="128" height="7" rx="3.5" fill="rgba(255,255,255,0.45)" />
+            <rect x="132" y="96" width="84" height="46" rx="8" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.25)" />
+            <rect x="224" y="96" width="84" height="46" rx="8" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.25)" />
+            <circle cx="148" cy="112" r="7" fill="#4ade80" />
+            <rect x="161" y="109" width="42" height="6" rx="3" fill="rgba(255,255,255,0.85)" />
+            <rect x="141" y="126" width="60" height="5" rx="2.5" fill="rgba(255,255,255,0.45)" />
+            <circle cx="240" cy="112" r="7" fill="#9eb4ff" />
+            <rect x="253" y="109" width="42" height="6" rx="3" fill="rgba(255,255,255,0.85)" />
+            <rect x="233" y="126" width="60" height="5" rx="2.5" fill="rgba(255,255,255,0.45)" />
+            <!-- Laptop base -->
+            <path d="M84 170 H356 L346 181 C344 183 341 184 338 184 H102 C99 184 96 183 94 181 Z" fill="url(#deckGrad)" />
+            <rect x="192" y="170" width="56" height="4" rx="2" fill="#8d9cb8" />
+          </svg>
+        </div>
+
+        <div class="hb-footer">
+          <div>
+            <strong>Tech support, human style.</strong>
+            <span>Honest diagnosis &amp; practical fixes without the jargon.</span>
+          </div>
+          <a class="hb-link" href="#services" aria-label="Explore services">
+            Services ↓
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-bento-row">
+        <div class="hb-subcard">
+          <div class="hb-subcard-label">WHAT WE WORK ON</div>
+          <div class="hb-pills">
+            <span>Windows PC</span>
+            <span>Apple Mac</span>
+            <span>Laptops</span>
+            <span>Home Wi-Fi</span>
+          </div>
+        </div>
+
+        <div class="hb-subcard hb-subcard-dark">
+          <div class="hb-subcard-label">HOW WE HELP</div>
+          <div class="hb-modes" role="tablist" aria-label="Support options">
+            <button type="button" class="hb-mode" role="tab" aria-selected="true" data-mode="onsite">
+              Onsite
+            </button>
+            <button type="button" class="hb-mode" role="tab" aria-selected="false" data-mode="dropoff">
+              Drop-off
+            </button>
+            <button type="button" class="hb-mode" role="tab" aria-selected="false" data-mode="remote">
+              Remote
+            </button>
+          </div>
+          <p class="hb-mode-copy" id="hb-mode-copy">
+            Technician comes to your Brisbane home or office—no call-out fee*.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const modeCopy = {
+      onsite: 'Technician comes to your Brisbane home or office—no call-out fee*.',
+      dropoff: 'Convenient local drop-off option for hardware diagnostics and repairs.',
+      remote: 'Fast remote assistance for software, email, and everyday troubleshooting.',
+    };
+    const btns = document.querySelectorAll('.hb-mode');
+    const out = document.getElementById('hb-mode-copy');
+    if (!btns.length || !out) return;
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-mode');
+        if (!modeCopy[key]) return;
+        btns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        out.textContent = modeCopy[key];
+      });
+    });
+  })();
+</script>
