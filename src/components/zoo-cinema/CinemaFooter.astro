@@ -1,7 +1,7 @@
 ---
 import { cinemaHomepageData } from '../../data/cinema-homepage';
 
-const { brand, footer } = cinemaHomepageData;
+const { brand, coverage, footer } = cinemaHomepageData;
 ---
 
 <footer class="cn-footer">
@@ -35,9 +35,8 @@ const { brand, footer } = cinemaHomepageData;
       </div>
 
       <div class="cn-footer-col">
-        <h4>Local &amp; Prototypes</h4>
-        <a href="/computer-repairs-calamvale/">Calamvale (4116)</a>
-        <a href="/v4/">V4 Light Prototype</a>
+        <h4>Service Areas</h4>
+        <a href={coverage.directoryUrl}>{coverage.directoryLabel}</a>
       </div>
     </div>
 

@@ -52,10 +52,10 @@ The redesigned homepage (`src/pages/index.astro`) is composed of modular Astro s
    - *02 — Setup, Hardware & Networking*: Setup New Device, New Computer, Software Installation, Hardware Installation, Setup Email, Setup Network.
 6. **About Us — Head Technician (`CinemaFounder.astro`)** — Greater Brisbane local promise paired with Robert K.’s ex-IBM quote and portrait.
 7. **Supported Laptop Brands (`CinemaBrands.astro`)** — 8 official laptop brand tiles (`ASUS`, `Razer`, `Toshiba`, `HP`, `Acer`, `Dell`, `Lenovo`, `Sony`) + featured **Laptop Battery Replacement** callout.
-8. **Channel 9 News Feature (`CinemaMediaFeature.astro`)** — Broadcast-style dark-slate media showcase linking directly to the 9News Queensland internet speed interview.
+8. **Channel 9 News Feature (`CinemaMediaFeature.astro`)** — Broadcast-style dark-slate media showcase linking to Zoo Repairs' upload of the Queensland internet speed interview.
 9. **Why Choose Us & FAQ (`CinemaWhyChoose.astro`)** — 4 authority pillars + single-open animated FAQ accordion (`grid-template-rows` smooth transitions).
 10. **Verified Google Reviews (`CinemaPrecision.astro`)** — `4.7 ★` (`227 reviews`) summary pill + container-aligned seamless infinite right-to-left marquee (pauses on hover) showcasing real verified Google reviews.
-11. **Greater Brisbane Coverage (`CinemaCoverage.astro`)** — 6 regional service zones with direct link to the local Calamvale (4116) page.
+11. **Greater Brisbane Coverage (`CinemaCoverage.astro`)** — Six regional service zones and a link to the Zoo Repairs service area directory.
 12. **Closing CTA, Footer & Interactive Signature (`CinemaFinalCta.astro`)** — High-contrast closing CTA (`0477 319 160`), 4-column footer, scroll-triggered animated `Pinyon Script` signature, auto-fitted full-width recessed `ZOO REPAIRS` wordmark with cursor-tracking crimson glow, plus a floating **Back to Top** button with live SVG scroll progress ring.
 
 ---
@@ -65,8 +65,6 @@ The redesigned homepage (`src/pages/index.astro`) is composed of modular Astro s
 | Route | Purpose |
 | :--- | :--- |
 | `/` | Active Light-Mode Redesign Homepage (`ZooCinemaLayout` + `zoo-cinema/*`) |
-| `/computer-repairs-calamvale/` | Local suburb landing page for Calamvale (4116) |
-| `/v4/` | Preserved V4 Light rollback prototype (`ZooHomeLayout` + `zoo-home/*`) |
 
 ---
 
@@ -85,18 +83,14 @@ The redesigned homepage (`src/pages/index.astro`) is composed of modular Astro s
 │       └── zoo-logo.png
 ├── src/
 │   ├── components/
-│   │   ├── zoo-cinema/       # Active homepage sections & scroll-driven background stage
-│   │   └── zoo-home/         # Preserved V4 prototype components
+│   │   ├── zoo-cinema/       # Homepage sections & scroll-driven background stage
+│   │   └── MobileMenu.astro
 │   ├── data/
-│   │   ├── cinema-homepage.ts
-│   │   └── calamvale.ts
+│   │   └── cinema-homepage.ts
 │   ├── layouts/
-│   │   ├── ZooCinemaLayout.astro
-│   │   └── ZooHomeLayout.astro
+│   │   └── ZooCinemaLayout.astro
 │   ├── pages/
-│   │   ├── index.astro
-│   │   ├── computer-repairs-calamvale/index.astro
-│   │   └── v4/index.astro
+│   │   └── index.astro
 │   └── styles/
 │       └── zoo-cinema.css
 ├── astro.config.mjs

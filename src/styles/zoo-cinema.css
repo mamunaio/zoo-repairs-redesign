@@ -362,19 +362,10 @@ button:focus-visible {
 }
 
 .zr-drawer {
-  display: none;
-  position: fixed;
-  inset: 68px 0 0 0;
-  background: rgba(245, 247, 250, 0.98);
-  z-index: 39;
-  padding: 24px clamp(16px, 5vw, 32px) 40px;
+  display: flex;
   flex-direction: column;
   gap: 10px;
-  border-top: 1px solid var(--line);
-}
-
-.zr-drawer.is-open {
-  display: flex;
+  padding: 24px clamp(16px, 5vw, 32px) 40px;
 }
 
 .zr-drawer a.zr-drawer-link {
@@ -3305,10 +3296,6 @@ button:focus-visible {
   .zr-nav-inner {
     height: 64px;
     gap: 10px;
-  }
-
-  .zr-drawer {
-    top: 64px;
   }
 
   .zr-logo {

@@ -1,7 +1,7 @@
 ---
 import { cinemaHomepageData } from '../../data/cinema-homepage';
 
-const { brand, contact } = cinemaHomepageData;
+const { brand, contact, coverage } = cinemaHomepageData;
 ---
 
 <section class="zr-section zr-final-section" id="contact" aria-labelledby="contact-heading">
@@ -71,11 +71,11 @@ const { brand, contact } = cinemaHomepageData;
         <div class="zr-footer-col">
           <h4>Service Areas</h4>
           <ul>
-            <li><a href="/computer-repairs-calamvale/">Calamvale (4116)</a></li>
+            <li><a href={coverage.directoryUrl}>{coverage.directoryLabel}</a></li>
             <li><a href="#coverage">Brisbane Southside &amp; Northside</a></li>
             <li><a href="#coverage">Logan &amp; Ipswich</a></li>
             <li><a href="#coverage">Moreton Bay &amp; Redland City</a></li>
-            <li><a href="https://www.zoorepairs.com.au/remote-computer-support/">Remote Computer Support</a></li>
+            <li><a href={brand.remoteUrl}>Remote Computer Support</a></li>
           </ul>
         </div>
 
@@ -92,10 +92,6 @@ const { brand, contact } = cinemaHomepageData;
 
       <div class="zr-footer-bottom">
         <span>© {brand.legalName} · Greater Brisbane, QLD</span>
-        <div class="zr-footer-bottom-links">
-          <a href="/computer-repairs-calamvale/">Calamvale (4116)</a>
-          <a href="/v4/">V4 Light Prototype</a>
-        </div>
       </div>
     </footer>
 

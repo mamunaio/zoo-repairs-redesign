@@ -6,6 +6,8 @@ export interface BuildServiceStep {
   description: string;
 }
 
+const remoteUrl = 'https://www.zoorepairs.com.au/remote/';
+
 export const cinemaHomepageData = {
   seo: {
     title: 'Zoo Computer Repairs — Brisbane Computer & Laptop Repairs',
@@ -19,13 +21,14 @@ export const cinemaHomepageData = {
     phoneDisplay: '0477 319 160',
     phoneTel: '+61477319160',
     quoteUrl: 'https://www.zoorepairs.com.au/get-quote/',
+    remoteUrl,
     siteUrl: 'https://www.zoorepairs.com.au/',
     contactUrl: 'https://www.zoorepairs.com.au/contact/',
   },
   navLinks: [
     { label: 'About Us', href: '#about' },
     { label: 'Computer Services', href: '#services' },
-    { label: 'Remote', href: 'https://www.zoorepairs.com.au/remote-computer-support/' },
+    { label: 'Remote', href: remoteUrl },
     { label: 'Reviews', href: '#trust' },
     { label: 'Blog', href: 'https://www.zoorepairs.com.au/blog/' },
     { label: 'Contact', href: '#contact' },
@@ -121,8 +124,8 @@ export const cinemaHomepageData = {
     tag: 'Service coverage',
     heading: 'Greater Brisbane, seven days a week.',
     body: 'Supporting homes and offices across Brisbane, Logan, Ipswich, Moreton Bay, and Redland City with practical onsite, drop-off, and remote computer repairs.',
-    suburbLabel: 'View Calamvale (4116) local page →',
-    suburbHref: '/computer-repairs-calamvale/',
+    directoryLabel: 'View the suburbs we service',
+    directoryUrl: 'https://www.zoorepairs.com.au/suburbs-that-we-service/',
   },
   contact: {
     eyebrow: 'Greater Brisbane, seven days a week',

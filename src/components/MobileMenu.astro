@@ -1,0 +1,167 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<dialog class="mobile-menu" id={id} aria-label="Site menu" data-mobile-menu>
+  <div class="mobile-menu-toolbar">
+    <button type="button" class="mobile-menu-close" autofocus>Close menu</button>
+  </div>
+  <nav class="mobile-menu-scroll" aria-label="Mobile navigation">
+    <slot />
+  </nav>
+</dialog>
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLDialogElement>('dialog[data-mobile-menu]')) {
+    const trigger = document.querySelector<HTMLButtonElement>(`button[aria-controls="${menu.id}"]`);
+    const closeButton = menu.querySelector<HTMLButtonElement>('.mobile-menu-close');
+    const navigation = menu.querySelector<HTMLElement>('.mobile-menu-scroll');
+    if (!trigger || !closeButton || !navigation) continue;
+
+    const root = document.documentElement;
+
+    trigger.addEventListener('click', () => {
+      menu.showModal();
+      navigation.scrollTop = 0;
+      root.classList.add('mobile-menu-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    });
+
+    const closeMenu = (destination?: HTMLElement | null) => {
+      menu.close();
+      root.classList.remove('mobile-menu-open');
+      trigger.setAttribute('aria-expanded', 'false');
+
+      if (destination) {
+        if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
+        return;
+      }
+
+      const returnFocus = trigger.getClientRects().length
+        ? trigger
+        : trigger.closest('header')?.querySelector<HTMLElement>('nav a[href]');
+      returnFocus?.focus({ preventScroll: true });
+    };
+
+    closeButton.addEventListener('click', () => closeMenu());
+    menu.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeMenu();
+    });
+
+    menu.addEventListener('click', (event) => {
+      if (event.target === menu) {
+        closeMenu();
+        return;
+      }
+      if (!(event.target instanceof Element) || event.defaultPrevented) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const href = event.target.closest('a[href]')?.getAttribute('href');
+      if (!href) return;
+
+      const section = href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+      closeMenu(section);
+    });
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+
+      const controls = menu.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const boundary = event.shiftKey ? first : last;
+      if (document.activeElement !== boundary) return;
+
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    });
+
+    window.addEventListener('resize', () => {
+      if (menu.open && !trigger.getClientRects().length) closeMenu();
+    });
+  }
+</script>
+
+<style>
+  :global(html.mobile-menu-open),
+  :global(html.mobile-menu-open body) {
+    overflow: hidden;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0 0 auto;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: #fff;
+    color: inherit;
+  }
+
+  .mobile-menu[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu::backdrop {
+    background: rgba(15, 23, 42, 0.42);
+  }
+
+  .mobile-menu-toolbar {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    padding: 10px clamp(16px, 5vw, 32px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .mobile-menu-close {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-menu-close:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+
+  .mobile-menu-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-block: 8px;
+  }
+
+  :global(.header-quote-compact) {
+    display: none;
+  }
+
+  @media (max-width: 380px) {
+    :global(.header-quote-wide) {
+      display: none;
+    }
+
+    :global(.header-quote-compact) {
+      display: inline;
+    }
+  }
+</style>
